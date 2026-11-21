@@ -34,12 +34,15 @@
       <div class="section-label spacing-top">03 / PHOTOGRAPHY</div>
       <label class="upload-control" for="photoInput"><span>＋ &nbsp; Upload background photo</span><small>JPG, PNG, WEBP</small></label><input type="file" accept="image/*" id="photoInput" hidden>
       <div class="field"><label for="photoUrlInput">Or use photo URL</label><input id="photoUrlInput" placeholder="https://..." /></div>
+      <div class="field zoom-control"><label for="photoZoomInput">Background zoom <output id="photoZoomValue">100%</output></label><input id="photoZoomInput" type="range" min="1" max="3" step="0.01" value="1" /></div>
+      <button id="resetPhotoPositionBtn" class="button secondary photo-reset-button" type="button">Reset photo position</button>
+      <p class="photo-help">Drag the photo in the preview to reposition it.</p>
       <div class="side-footer"><span>MADE BY FEDOR GNETKOV</span></div>
     </aside>
     <main class="workspace">
       <header class="workspace-header"><div><span class="kicker">THE OUTDOOR STORY CANVAS</span><h1>Stories worth keeping<span>.</span></h1><p>Big days outside. Good stories to bring back.</p></div><div class="workspace-actions"><button id="resetBtn" class="button secondary">Reset sample</button><button id="exportBtn" class="button primary">Export PNG ↗</button></div></header>
       <div class="stage"><div class="artboard-scale"><article id="artboard" class="artboard template-essay" aria-label="Instagram publication preview">
-        <div class="photo-bg" id="photoBg"></div><div class="photo-treatment"></div><div class="grain"></div>
+        <img class="photo-bg" id="photoBg" alt="" draggable="false"><div class="photo-treatment"></div><div class="grain"></div>
         <div class="top-composition-marker" id="topCompositionMarker" hidden></div>
         <!-- <div class="topline"><div class="mini-brand">FIELDNOTES</div><div class="topline-end" id="topRight">AN EDITORIAL JOURNAL &nbsp; / &nbsp; 001</div></div> -->
         <div class="layout-block"><div class="composition-marker" id="compositionMarkerPreview" hidden></div><div class="summit-marker" id="summitMarkerPreview" hidden></div><div class="expedition-content"><div class="title-wrap"><h2 class="hero-title" id="titlePreview">Somewhere,<br>far from noise.</h2></div><div class="subtitle" id="subtitlePreview">On learning to be still in places that make you feel small.</div><div class="meta-row" id="metaRow"><span class="meta-left" id="metaPreview">FRENCH ALPS · 45°55′N</span><span class="meta-right" id="editionPreview">VOL. 01 — 2026</span></div></div></div>

@@ -79,6 +79,12 @@ button { cursor: pointer; }
 .upload-control:hover { color: var(--deep); background: var(--acid); }
 .upload-control small { color: #a7b8a8; font: 9px var(--font-mono); }
 .upload-control:hover small { color: var(--deep); }
+.zoom-control label { display: flex; justify-content: space-between; align-items: center; }
+.zoom-control output { color: var(--acid); font: 600 10px var(--font-mono); }
+.field input[type="range"] { padding: 0; accent-color: var(--orange); cursor: ew-resize; }
+.photo-reset-button { width: 100%; min-height: 36px; border-color: #45614b; color: var(--white) !important; font-size: 10px; }
+.photo-reset-button:hover { background: #203d2c !important; }
+.photo-help { margin: 0 0 8px; color: #a7b8a8; font-size: 10px; line-height: 1.5; }
 .checkbox-field { margin: 0 0 12px; }
 .checkbox-field label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .checkbox-field input { width: auto; margin: 0; accent-color: var(--orange); }
@@ -124,7 +130,9 @@ button { cursor: pointer; }
   transform-origin: top left; isolation: isolate; color: var(--white); background: var(--forest);
 }
 .photo-bg, .photo-treatment, .grain { position: absolute; inset: 0; }
-.photo-bg { z-index: -3; background-position: center; background-size: cover; background-color: #294c37; }
+.photo-bg { z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; user-select: none; will-change: transform; }
+.artboard { cursor: grab; touch-action: none; }
+.artboard.is-dragging { cursor: grabbing; }
 .photo-treatment { z-index: -2; background: linear-gradient(180deg, rgba(10, 28, 17, .12), rgba(8, 24, 15, .12) 48%, rgba(7, 18, 12, .78)); transition: background .2s; }
 .grain { z-index: -1; opacity: .18; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.07) 4px, transparent 5px); mix-blend-mode: soft-light; }
 .layout-block { position: absolute; right: 76px; bottom: 94px; left: 76px; display: flex; flex-direction: column; align-items: flex-start; }

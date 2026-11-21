@@ -4,7 +4,7 @@ A photo-first design system for photography, travel and books. Eight editable CS
 
 ## Quick start
 
-Open `index.html` in a browser. Choose a layout and edit the text. Upload your background photo, then click **Export PNG**. The in-browser export loads `html-to-image` from a CDN and may be blocked by some remote photos' CORS settings. Uploading your own photos is recommended.
+Run `npm install`, then `npm run dev` and open the localhost URL printed by Vite. Choose a layout and edit the text. Upload your background photo, then click **Export PNG**. Running over localhost avoids file-origin restrictions; remote photo hosts may still block browser canvas export, so uploading a local photo is recommended.
 
 ## Automated export for Codex (recommended)
 
