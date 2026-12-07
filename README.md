@@ -1,10 +1,10 @@
 # FIELDNOTES — Instagram Editorial Studio
 
-A photo-first design system for photography, travel and books. Eight editable CSS templates, built as a single standalone HTML/CSS/JavaScript editor, with 1080×1350 artboards.
+A photo-first design system for photography, travel and books. Eight editable CSS templates, built as a single standalone HTML/CSS/JavaScript editor, with 2160 × 2700 artboards.
 
 ## Quick start
 
-Run `npm install`, then `npm run dev` and open the localhost URL printed by Vite. Choose a layout and edit the text. Upload your background photo, then click **Export PNG**. Running over localhost avoids file-origin restrictions; remote photo hosts may still block browser canvas export, so uploading a local photo is recommended.
+Run `npm install`, then `npm run dev` and open the localhost URL printed by Vite. Choose a layout and edit the text. Upload your background photo, then click **Export PNG** to download a 2160 × 2700 px image. Running over localhost avoids file-origin restrictions; remote photo hosts may still block browser canvas export, so uploading a local photo is recommended.
 
 ## Automated export for Codex (recommended)
 
@@ -17,7 +17,7 @@ npm run export -- essay
 npm run export -- book
 ```
 
-Output: `output/fieldnotes-<template>.png` at 1080 × 1350. Playwright is used for deterministic screenshot exports. The scripts assume a dev server is running on localhost:5173.
+The Playwright exporter saves a 2160 × 2700 px PNG in `output/fieldnotes-<template>.png`. It assumes a dev server is running on localhost:5173.
 
 ## Template keys
 
@@ -32,7 +32,7 @@ Output: `output/fieldnotes-<template>.png` at 1080 × 1350. Playwright is used f
 
 ## Visual foundations
 
-- Canvas: 1080 × 1350 px (4:5)
+- Canvas: 2160 × 2700 px (4:5)
 - Editorial display type: Libre Baskerville Bold (optionally Georgia Bold or Newsreader Bold)
 - Interface and metadata: DM Sans
 - Forest: `#31463c`; paper: `#f1f0e9`; cream: `#eee9dc`; ink: `#222820`; accent: `#c2a989`
@@ -44,7 +44,7 @@ Output: `output/fieldnotes-<template>.png` at 1080 × 1350. Playwright is used f
 1. Choose one of the five templates according to the subject and text length.
 2. Place the user's photo as the background. Respect the photographic subject; do not cover faces or important details.
 3. Insert title, supporting text, location/author, edition.
-4. Preview and check all visible text at 1080×1350. Adjust font sizing or copy length if content overflows.
+4. Preview and check all visible text at 2160 × 2700. Adjust font sizing or copy length if content overflows.
 5. Render the artboard with Playwright and save a full-resolution PNG in `output/`.
 
 For repeatable automated production, Codex can use Playwright to fill inputs, upload photos and trigger a screenshot of `#artboard`. All meaningful content fields have stable IDs.

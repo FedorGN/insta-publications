@@ -8,7 +8,7 @@ try {
  const page = await browser.newPage({ viewport:{width:1600,height:1600},deviceScaleFactor:1 });
  await page.goto(base,{waitUntil:'networkidle'});
  await page.locator(`[data-template="${layout}"]`).click();
- await page.evaluate(async()=>{
+ const viewport = await page.evaluate(async()=>{
   const el=document.querySelector('#artboard');
   const image=document.querySelector('#photoBg');
   const textNodes=[...el.querySelectorAll('.hero-title,.subtitle,.meta-row,.composition-marker,.summit-marker,.top-composition-marker')];
@@ -23,13 +23,15 @@ try {
   });
   if(!image.naturalWidth)throw new Error('The background photo did not load.');
   if(image.decode)await image.decode();
+  // Place the artboard at the page origin, outside the editor's clipped preview.
+  document.body.append(el);
+  document.querySelector('.app-shell').style.display='none';
   el.style.transform='none';
-  el.style.width='1080px';
-  el.style.height='1350px';
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  return { width: el.clientWidth, height: el.clientHeight };
  });
+ await page.setViewportSize(viewport);
  await mkdir('output',{recursive:true});
  const out=resolve(`output/fieldnotes-${layout}.png`);
- await page.locator('#artboard').screenshot({path:out,animations:'disabled'});
+ await page.locator('#artboard').screenshot({path:out,animations:'disabled',scale:'css'});
  console.log(out);
 } finally { await browser.close(); }

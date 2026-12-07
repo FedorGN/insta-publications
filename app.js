@@ -22,9 +22,9 @@ const $=s=>document.querySelector(s);
 const fields=['title','subtitle','meta','number'];
 let current='essay'; let bgOverrides={};
 const photoFraming={};
-const subtitleSizes={essay:35,trail:35,book:35,quote:35,split:35,statement:35,summit:35,expedition:35};
-const titleSizes={essay:87,trail:72,book:74,quote:82,split:72,statement:78,summit:88,expedition:96};
-const metaSizes={essay:22,trail:22,book:22,quote:22,split:22,statement:22,summit:22,expedition:22};
+const subtitleSizes={essay:70,trail:70,book:70,quote:70,split:70,statement:70,summit:70,expedition:70};
+const titleSizes={essay:174,trail:144,book:148,quote:164,split:144,statement:156,summit:176,expedition:192};
+const metaSizes={essay:44,trail:44,book:44,quote:44,split:44,statement:44,summit:44,expedition:44};
 const compositionMarkers={essay:'01  /  PHOTO ESSAY',trail:'02  /  TRAIL LOG',book:'03  /  BOOK NOTES',quote:'04  /  QUIET QUOTE',split:'05  /  FIELD SPREAD',statement:'06  /  FRAMED STATEMENT',expedition:'08  /  EXPEDITION INDEX'};
 const headlineFonts={
   barlow:"'Barlow Condensed',Impact,sans-serif",
@@ -40,9 +40,10 @@ function applyPhotoFraming(){
  const zoom=Number(framing.zoom)||1;
  let maxX=0,maxY=0;
  if(image.naturalWidth&&image.naturalHeight){
-   const coverScale=Math.max(1080/image.naturalWidth,1350/image.naturalHeight);
-   maxX=Math.max(0,(image.naturalWidth*coverScale*zoom-1080)/2);
-   maxY=Math.max(0,(image.naturalHeight*coverScale*zoom-1350)/2);
+   const {clientWidth:width,clientHeight:height}=artboard;
+   const coverScale=Math.max(width/image.naturalWidth,height/image.naturalHeight);
+   maxX=Math.max(0,(image.naturalWidth*coverScale*zoom-width)/2);
+   maxY=Math.max(0,(image.naturalHeight*coverScale*zoom-height)/2);
  }
  framing.x=Math.max(-maxX,Math.min(maxX,framing.x));
  framing.y=Math.max(-maxY,Math.min(maxY,framing.y));
@@ -84,7 +85,7 @@ function updatePreview(){
  $('#compositionMarkerField').hidden=!compositionMarkers[current];
  $('#compositionMarkerSizeField').hidden=false;
  const compositionMarkerSize=Number($('#compositionMarkerSizeInput').value);
- if(Number.isFinite(compositionMarkerSize)&&compositionMarkerSize>=8&&compositionMarkerSize<=32){
+ if(Number.isFinite(compositionMarkerSize)&&compositionMarkerSize>=16&&compositionMarkerSize<=64){
    $('#compositionMarkerPreview').style.fontSize=compositionMarkerSize+'px';
    topMarker.style.fontSize=compositionMarkerSize+'px';
    $('#summitMarkerPreview').style.fontSize=compositionMarkerSize+'px';
@@ -95,16 +96,16 @@ function updatePreview(){
  $('#summitLabelField').hidden=current!=='summit';
  $('#titlePreview').textContent=$('#titleInput').value;
  const titleSize=Number($('#titleSizeInput').value);
- if(Number.isFinite(titleSize)&&titleSize>=24&&titleSize<=180) $('#titlePreview').style.fontSize=titleSize+'px';
+ if(Number.isFinite(titleSize)&&titleSize>=48&&titleSize<=360) $('#titlePreview').style.fontSize=titleSize+'px';
  const subtitle=$('#subtitlePreview');
  subtitle.textContent=$('#subtitleInput').value;
  const subtitleSize=Number($('#subtitleSizeInput').value);
- if(Number.isFinite(subtitleSize)&&subtitleSize>=12&&subtitleSize<=64) subtitle.style.fontSize=subtitleSize+'px';
+ if(Number.isFinite(subtitleSize)&&subtitleSize>=24&&subtitleSize<=128) subtitle.style.fontSize=subtitleSize+'px';
  $('#metaPreview').textContent=$('#metaInput').value;
  $('#editionPreview').textContent=$('#numberInput').value;
  const metaRow=$('#metaRow');
  const metaSize=Number($('#metaSizeInput').value);
- if(Number.isFinite(metaSize)&&metaSize>=10&&metaSize<=48) metaRow.style.fontSize=metaSize+'px';
+ if(Number.isFinite(metaSize)&&metaSize>=20&&metaSize<=96) metaRow.style.fontSize=metaSize+'px';
  metaRow.hidden=!$('#metaLineToggle').checked;
  metaRow.style.display=metaRow.hidden?'none':'';
  let url=bgOverrides[current]||photos[current];
@@ -140,11 +141,11 @@ $('#photoUrlInput').addEventListener('change',e=>{if(e.target.value.trim()){bgOv
 $('#resetBtn').addEventListener('click',()=>{delete bgOverrides[current];photoFraming[current]={zoom:1,x:0,y:0};setTemplate(current);});
 let photoDrag=null;
 artboard.addEventListener('pointerdown',e=>{if(e.button!==0)return;photoDrag={pointerId:e.pointerId,x:e.clientX,y:e.clientY};artboard.classList.add('is-dragging');artboard.setPointerCapture(e.pointerId);e.preventDefault();});
-artboard.addEventListener('pointermove',e=>{if(!photoDrag||photoDrag.pointerId!==e.pointerId)return;const rect=artboard.getBoundingClientRect();const scale=rect.width/1080;const framing=getPhotoFraming();framing.x+=(e.clientX-photoDrag.x)/scale;framing.y+=(e.clientY-photoDrag.y)/scale;photoDrag.x=e.clientX;photoDrag.y=e.clientY;applyPhotoFraming();});
+artboard.addEventListener('pointermove',e=>{if(!photoDrag||photoDrag.pointerId!==e.pointerId)return;const scale=artboard.getBoundingClientRect().width/artboard.clientWidth;const framing=getPhotoFraming();framing.x+=(e.clientX-photoDrag.x)/scale;framing.y+=(e.clientY-photoDrag.y)/scale;photoDrag.x=e.clientX;photoDrag.y=e.clientY;applyPhotoFraming();});
 function stopPhotoDrag(e){if(!photoDrag||photoDrag.pointerId!==e.pointerId)return;photoDrag=null;artboard.classList.remove('is-dragging');if(artboard.hasPointerCapture(e.pointerId))artboard.releasePointerCapture(e.pointerId);}
 artboard.addEventListener('pointerup',stopPhotoDrag);artboard.addEventListener('pointercancel',stopPhotoDrag);
 $('#photoBg').addEventListener('load',applyPhotoFraming);
-function scale(){const rect=$('.artboard-scale').getBoundingClientRect();artboard.style.setProperty('--preview-scale',rect.width/1080);fitExpeditionLayout();}
+function scale(){const rect=$('.artboard-scale').getBoundingClientRect();artboard.style.setProperty('--preview-scale',rect.width/artboard.clientWidth);fitExpeditionLayout();}
 window.addEventListener('resize',scale);if('ResizeObserver' in window)new ResizeObserver(scale).observe($('.artboard-scale'));
 // Export uses html-to-image loaded on demand. Remote photos must allow CORS.
 function loadHtmlToImage(){
@@ -205,21 +206,17 @@ async function waitForArtboardAssets(){
 $('#exportBtn').addEventListener('click',async()=>{
  const btn=$('#exportBtn');const label=btn.textContent;btn.textContent='Rendering…';btn.disabled=true;
  const oldTransform=artboard.style.transform;
- const oldWidth=artboard.style.width;
- const oldHeight=artboard.style.height;
  try{
    await inlineGoogleFontStylesheets();
    if(!window.htmlToImage)await loadHtmlToImage();
   await waitForArtboardAssets();
    artboard.style.transform='none';
-  artboard.style.width='1080px';
-  artboard.style.height='1350px';
   const fontEmbedCSS=await window.htmlToImage.getFontEmbedCSS(artboard);
-  const data=await window.htmlToImage.toPng(artboard,{pixelRatio:1,width:1080,height:1350,skipAutoScale:true,fontEmbedCSS});
+  const data=await window.htmlToImage.toPng(artboard,{pixelRatio:1,skipAutoScale:true,fontEmbedCSS});
    const a=document.createElement('a');a.href=data;a.download=`fieldnotes-${current}.png`;a.click();
  }catch(e){
    const reason=describeExportError(e);
    alert(`PNG export failed. ${reason}\n\nIf this is a remote-photo CORS error, upload the photo from your device and try again. For offline use, run the included Playwright exporter.`);
- }finally{artboard.style.transform=oldTransform;artboard.style.width=oldWidth;artboard.style.height=oldHeight;btn.disabled=false;btn.textContent=label;}
+ }finally{artboard.style.transform=oldTransform;btn.disabled=false;btn.textContent=label;}
 });
 setHeadlineFont();setTemplate('essay');scale();
